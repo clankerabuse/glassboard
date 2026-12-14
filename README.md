@@ -2,7 +2,7 @@
 
 Draw directly over Windows apps, then switch back to clicking through your notes. For a blank canvas, choose a light or dark board.
 
-**[Download Glassboard for Windows x64](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard-0.1.0-win-x64-unsigned.exe)** · [Release notes and checksum](https://github.com/clankerabuse/glassboard/releases/tag/windows-v0.1.0)
+**[Download Glassboard for Windows x64](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard.exe)** · [Release notes and checksum](https://github.com/clankerabuse/glassboard/releases/tag/windows-v0.1.0)
 
 Run the EXE directly. No installation is required. This release is unsigned, so Windows may show a SmartScreen warning.
 

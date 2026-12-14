@@ -56,7 +56,7 @@ Increment the Cargo version before packaging an update.
 
    ```powershell
    .\scripts\package-windows.ps1 -SigningDlib 'C:\Signing\x64\Azure.CodeSigning.Dlib.dll' -SigningMetadata 'C:\Signing\metadata.json'
-   Get-AuthenticodeSignature .\dist\Glassboard-0.1.0-win-x64.exe | Format-List Status,SignerCertificate,TimeStamperCertificate
+   Get-AuthenticodeSignature .\dist\Glassboard.exe | Format-List Status,SignerCertificate,TimeStamperCertificate
    ```
 
    The script signs and timestamps the staged EXE and verifies it before
@@ -73,7 +73,7 @@ Increment the Cargo version before packaging an update.
    only those two public files and attach it as well:
 
    ```powershell
-   Get-FileHash .\dist\Glassboard-0.1.0-win-x64.exe, .\dist\Glassboard-0.1.0-win-x64.zip -Algorithm SHA256 |
+   Get-FileHash .\dist\Glassboard.exe, .\dist\Glassboard-0.1.0-win-x64.zip -Algorithm SHA256 |
      ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } |
      Set-Content .\dist\SHA256SUMS.txt -Encoding ASCII
    ```

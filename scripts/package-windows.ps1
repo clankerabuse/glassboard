@@ -25,25 +25,23 @@ try {
     $stage = Join-Path $root ("target\package-" + [guid]::NewGuid().ToString('N'))
     $assets = Join-Path $stage 'Assets'
     New-Item -ItemType Directory -Path $dist,$assets -Force | Out-Null
-    Copy-Item 'target\release\glassboard.exe' $stage
-    $suffix = '-unsigned'
+    Copy-Item 'target\release\glassboard.exe' "$stage\Glassboard.exe"
     if ($SigningDlib -or $SigningMetadata) {
         if (!$SigningDlib -or !$SigningMetadata) { throw 'Supply both signing arguments.' }
         $sign = Join-Path $pack.DirectoryName 'signtool.exe'
-        & $sign sign /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /dlib $SigningDlib /dmdf $SigningMetadata "$stage\glassboard.exe"
+        & $sign sign /fd SHA256 /tr http://timestamp.acs.microsoft.com /td SHA256 /dlib $SigningDlib /dmdf $SigningMetadata "$stage\Glassboard.exe"
         if ($LASTEXITCODE) { throw 'Signing failed' }
-        & $sign verify /pa /v "$stage\glassboard.exe"
+        & $sign verify /pa /v "$stage\Glassboard.exe"
         if ($LASTEXITCODE) { throw 'Signature verification failed' }
-        $suffix = ''
     }
-    $exe = "$dist\$name$suffix.exe"
-    Copy-Item "$stage\glassboard.exe" $exe -Force
+    $exe = "$dist\Glassboard.exe"
+    Copy-Item "$stage\Glassboard.exe" $exe -Force
     $readme = Get-Content README.md -Raw -Encoding UTF8
     if ($readme -notmatch '(?ms)^## Quick start\r?\n(.+?)^## Build from source\r?$') {
         throw 'Could not find the user guide in README.md.'
     }
     $guide = $Matches[1].Trim()
-    Set-Content "$stage\Readme.txt" "Glassboard $version - Windows x64`r`nRun glassboard.exe.`r`n`r`n$guide" -Encoding UTF8
+    Set-Content "$stage\Readme.txt" "Glassboard $version - Windows x64`r`nRun Glassboard.exe.`r`n`r`n$guide" -Encoding UTF8
     foreach ($crate in $metadata.packages | Where-Object source) {
         $folder = Split-Path $crate.manifest_path -Parent
         Add-Content "$stage\Notices.txt" ("`r`n$($crate.name) $($crate.version) / $($crate.license)") -Encoding UTF8
@@ -68,7 +66,7 @@ try {
  <Properties><DisplayName>Glassboard</DisplayName><PublisherDisplayName>$display</PublisherDisplayName><Logo>Assets\Logo50.png</Logo></Properties>
  <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
  <Resources><Resource Language="en-us"/></Resources>
- <Applications><Application Id="Glassboard" Executable="glassboard.exe" EntryPoint="Windows.FullTrustApplication">
+ <Applications><Application Id="Glassboard" Executable="Glassboard.exe" EntryPoint="Windows.FullTrustApplication">
  <uap:VisualElements DisplayName="Glassboard" Description="Draw on your desktop" BackgroundColor="transparent" Square150x150Logo="Assets\Logo150.png" Square44x44Logo="Assets\Logo44.png"/>
  </Application></Applications>
  <Capabilities><rescap:Capability Name="runFullTrust"/></Capabilities>
