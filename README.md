@@ -2,9 +2,14 @@
 
 Draw directly over Windows apps, then switch back to clicking through your notes. For a blank canvas, choose a light or dark board.
 
-**[Download Glassboard for Windows x64](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard.exe)** · [Release notes and checksum](https://github.com/clankerabuse/glassboard/releases/tag/windows-v0.1.0)
+Choose how you want to use Glassboard:
 
-Run the EXE directly. No installation is required. This release is unsigned, so Windows may show a SmartScreen warning.
+- **[Portable EXE](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard.exe)** — download and run it directly. Nothing is installed.
+- **[Windows installer](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard-Installer.msix)** — open the MSIX to install Glassboard in Windows. It adds Glassboard to your installed apps and Start menu.
+
+[Release notes and checksums](https://github.com/clankerabuse/glassboard/releases/tag/windows-v0.1.0)
+
+The portable EXE and installer are unsigned, so Windows may show a SmartScreen or package trust warning.
 
 ## Quick start
 

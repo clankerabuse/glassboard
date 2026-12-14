@@ -75,6 +75,7 @@ try {
     Set-Content "$stage\AppxManifest.xml" $manifest -Encoding UTF8
     & $pack.FullName pack /d $stage /p "$dist\$name-unsigned.msix" /o
     if ($LASTEXITCODE) { throw 'MSIX packaging failed.' }
+    Copy-Item "$dist\$name-unsigned.msix" "$dist\Glassboard-Installer.msix" -Force
     Get-FileHash $exe,"$dist\$name.zip","$dist\$name-unsigned.msix" -Algorithm SHA256 |
         ForEach-Object { "$($_.Hash)  $(Split-Path $_.Path -Leaf)" } |
         Set-Content "$dist\$name-SHA256.txt" -Encoding ASCII
