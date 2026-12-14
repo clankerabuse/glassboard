@@ -38,8 +38,12 @@ try {
     }
     $exe = "$dist\$name$suffix.exe"
     Copy-Item "$stage\glassboard.exe" $exe -Force
-    $guide = ((Get-Content README.md -Raw -Encoding UTF8) -split 'The floating toolbar starts',2)[1]
-    Set-Content "$stage\Readme.txt" ("Glassboard $version - Windows x64" + [Environment]::NewLine + "Run glassboard.exe. The floating toolbar starts" + $guide) -Encoding UTF8
+    $readme = Get-Content README.md -Raw -Encoding UTF8
+    if ($readme -notmatch '(?ms)^## Quick start\r?\n(.+?)^## Build from source\r?$') {
+        throw 'Could not find the user guide in README.md.'
+    }
+    $guide = $Matches[1].Trim()
+    Set-Content "$stage\Readme.txt" "Glassboard $version - Windows x64`r`nRun glassboard.exe.`r`n`r`n$guide" -Encoding UTF8
     foreach ($crate in $metadata.packages | Where-Object source) {
         $folder = Split-Path $crate.manifest_path -Parent
         Add-Content "$stage\Notices.txt" ("`r`n$($crate.name) $($crate.version) / $($crate.license)") -Encoding UTF8

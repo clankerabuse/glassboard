@@ -64,8 +64,7 @@ Increment the Cargo version before packaging an update.
    MSIX container still needs Store signing. The default build without signing
    arguments creates unsigned previews. Do not mix those files with signed ones.
 4. Commit the release sources including Cargo.lock, branding assets, build.rs,
-   and scripts. Push the release commit to GitHub. The current work is on
-   rust-windows-native. Tag that commit, not the Python branch. For updates
+   and scripts. Push the release commit to main and tag it on GitHub. For updates
    use a new version in Cargo.toml, regenerate Cargo.lock with cargo build,
    and use the matching tag and filenames.
 5. In [GitHub Releases](https://github.com/clankerabuse/glassboard/releases/new)

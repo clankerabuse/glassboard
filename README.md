@@ -1,87 +1,56 @@
 # Glassboard
 
-Draw over your desktop with a transparent whiteboard for Windows and Wayland.
+Draw directly over Windows apps, then switch back to clicking through your notes. For a blank canvas, choose a light or dark board.
 
-**[Download Glassboard for Windows x64](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard-0.1.0-win-x64-unsigned.exe)** and run the EXE directly. This release is unsigned, so Windows may show a SmartScreen warning. See the [Windows guide](#windows-native-rust-port) for controls and build instructions.
+**[Download Glassboard for Windows x64](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard-0.1.0-win-x64-unsigned.exe)** · [Release notes and checksum](https://github.com/clankerabuse/glassboard/releases/tag/windows-v0.1.0)
 
-## Wayland requirements
+Run the EXE directly. No installation is required. This release is unsigned, so Windows may show a SmartScreen warning.
 
-```bash
-sudo pacman -S python python-gobject python-cairo gtk3 gtk-layer-shell libayatana-appindicator
-```
+## Quick start
 
-Glassboard needs a Python that can `import gi`, so if `python3` comes from
-mise/pyenv/asdf, build the venv from the distro interpreter:
+The floating toolbar opens near the top center of your screen in **Click** mode. Drag the dots to move it or click them to collapse and expand it.
 
-```bash
-/usr/bin/python3 -m venv --system-site-packages .venv
-.venv/bin/pip install -e .
-.venv/bin/glassboard
-```
+1. Select the **pen** or a color swatch to draw. Select the **eraser** to remove strokes.
+2. Select the **pointer** to use the apps underneath your drawing. The **eye** hides or shows your marks.
+3. Hover over the **board** icon to choose a light or dark background. Press **B** to switch between that background and your desktop.
+4. Press **Ctrl+S** to save before closing. **×** quits and discards unsaved changes.
 
-For the app menu: `install -Dm644 glassboard.desktop ~/.local/share/applications/`.
-It is single-instance, so pinning it just re-shows the overlay.
+## Colors and sizes
 
-## Wayland usage
+Click a swatch and keep the pointer over it briefly to open the color picker. Choose a preset, adjust the hue and shade, or enter a three- or six-digit hex color. Select **Use color** to apply it.
 
-Floating toolbar, dragged by its handle: **Click** lets the mouse pass through
-to apps, **Draw** inks on the glass, **Board** pops up a solid white/black board.
-Pen and eraser with three swatches (right-click one for a colour wheel), size
-slider, undo, clear, hide markings, save/load `.glassboard` files, and a tray
-icon with Show/Hide/Quit.
+Use the mouse wheel or hover over the size controls to reveal the slider. Click the number to enter a width. The pen (1–24) and eraser (1–128) remember their sizes separately.
 
-Shortcuts in Draw mode: `D` click/draw, `B` board, `P` pen, `E` eraser, wheel for
-size, `Ctrl+Z` undo, `Ctrl+Backspace` clear. `Esc` retracts the board, then
-returns to Click, then hides to the tray.
+## Saved boards
 
-Stylus pressure scales stroke width. Barrel button 2 toggles pen/eraser (hold and
-move left/right to cycle colours); button 3 sizes the pen by drag distance from
-the press point.
+Press **Ctrl+S** and enter a name. Saving again updates the active board, highlighted in blue. Use **Ctrl+Shift+S** to work on a copy.
 
-Tested against KWin Wayland and Hyprland (Omarchy) with `wlr-layer-shell`.
+Open the folder icon or press **Ctrl+O** to browse boards. Click a preview to resume drawing, the pencil to rename, or the trash icon to delete. Boards save editable strokes and the background without capturing your desktop.
 
-## Windows-native Rust port
+Glassboard stores boards in `%LOCALAPPDATA%\Glassboard\Boards` and preferences in `%LOCALAPPDATA%\Glassboard\settings.json`.
 
-To run from source, use the stable Windows MSVC Rust toolchain.
+## Keyboard shortcuts
+
+These shortcuts work while Glassboard has focus.
+
+| Key | Action |
+| --- | --- |
+| D | Switch between clicking and drawing |
+| P / E | Select pen or eraser |
+| 1–4 | Select a color |
+| B | Toggle the board background |
+| Ctrl+Z / Ctrl+Y | Undo or redo |
+| Ctrl+Backspace | Clear all marks |
+| Ctrl+S / Ctrl+Shift+S | Save or save as |
+| Ctrl+O | Browse saved boards |
+| Esc | Close the board, then leave drawing mode, then quit on successive presses |
+
+## Build from source
+
+On Windows x64 with the stable Rust MSVC toolchain, run the following from the repository root.
 
 ```powershell
-cargo run --release
+cargo run --release --locked
 ```
 
-The floating toolbar starts near the top center in **Click** mode. Click the dots
-to collapse or expand it, or drag them to move it in either state. Hover over
-the dots to see the direction arrow. Choose the pen or a swatch to
-annotate, the eraser to remove ink, and the pointer to work through the overlay.
-Click a swatch and leave the pointer on it briefly to open the picker.
-Pick a preset, or drag
-the hue strip and saturation/value square and click **Use color**. Hover over
-anywhere from − to + to open the slider. It stays open as you click −/+.
-The pen and eraser remember separate sizes. The wheel also works.
-Click the size number to type a width (pen 1–24, eraser 1–128), or click
-the hex field in a color popup to type or paste RGB or RRGGBB with an optional
-`#`. Press Enter to apply or Escape to cancel. Invalid entries appear in red.
-
-Hover over the board icon just after redo to
-choose a light or dark preview. Click the icon or press B to toggle between
-transparent and your last selection (dark on first launch). The eye toggles ink
-visibility. **×** exits and discards unsaved marks.
-
-Open the folder next to **×** or press **Ctrl+O** to browse saved boards.
-**Save** or **Ctrl+S** prompts for a name on first save. Enter a name and
-press Enter. Subsequent saves update the active board, highlighted in blue.
-Use **Save as** or **Ctrl+Shift+S** to create a separate copy and work on it.
-Click a preview to load editable strokes and background. Use the pencil
-to rename a board, or the trash icon to delete it after confirmation.
-Renaming preserves the saved strokes. Escape cancels name entry.
-Transparent boards use a gray preview background. Desktop contents are
-never part of the snapshot.
-
-On exit, Glassboard remembers the four colors, selected swatch, tool sizes,
-last board color and toolbar position in `%LOCALAPPDATA%\Glassboard\settings.json`.
-Boards are stored in the adjacent `Boards` folder. These Windows JSON
-files use a different format from the Wayland app's `.glassboard` files.
-
-While Glassboard has focus, use D to switch modes, P/E for pen and eraser,
-1–4 for colors, B for backgrounds, Ctrl+Z/Y for undo/redo and Ctrl+Backspace
-to clear. Esc closes the board, then leaves drawing mode, then quits.
-Tray controls and pressure-sensitive stylus input are still pending.
+See [Distributing Glassboard for Windows](WINDOWS-RELEASE.md) for packaging and signing instructions.
