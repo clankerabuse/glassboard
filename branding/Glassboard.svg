@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+<defs>
+ <linearGradient id="base" x2=".65" y2="1">
+ <stop stop-color="#83daff"/><stop offset=".42" stop-color="#397bfc"/><stop offset="1" stop-color="#3531ae"/>
+ </linearGradient>
+ <linearGradient id="pane" x2=".24" y2="1">
+ <stop stop-color="#ffffff" stop-opacity=".45"/><stop offset="1" stop-color="#c0ecff" stop-opacity=".08"/>
+ </linearGradient>
+ <linearGradient id="rim" x2=".4" y2="1">
+ <stop stop-color="#fff"/><stop offset=".6" stop-color="#c9f9ff" stop-opacity=".28"/><stop offset="1" stop-color="#e5eaff" stop-opacity=".65"/>
+ </linearGradient>
+ <linearGradient id="mint" x2=".8" y2="1"><stop stop-color="#edfff8"/><stop offset="1" stop-color="#35f5ca"/></linearGradient>
+ <path id="tile" d="M128 8C180 8 206 8 226 28S246 76 246 128 246 207 226 227 180 247 128 247 50 247 30 227 10 180 10 128 10 48 30 28 76 8 128 8Z"/>
+ <path id="ink" d="M46 166C108 139 146 60 117 63 87 66 52 188 94 184 113 182 132 132 139 138 145 143 129 172 159 157L182 144"/>
+</defs>
+<use href="#tile" y="4" fill="#15165f" opacity=".3"/>
+<use href="#tile" fill="url(#base)"/>
+<use href="#tile" fill="none" stroke="url(#rim)" stroke-width="3"/>
+<rect x="28" y="32" width="200" height="190" rx="44" fill="#092579" opacity=".2"/>
+<rect x="28" y="28" width="200" height="190" rx="44" fill="url(#pane)" stroke="url(#rim)" stroke-width="2.5"/>
+<g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<use href="#ink" stroke="#122878" opacity=".32" y="4"/>
+<use href="#ink" stroke="white"/>
+</g>
+<circle cx="205" cy="128" r="13" fill="#15429e" opacity=".37"/>
+<circle cx="205" cy="125" r="13" fill="url(#mint)"/>
+</svg>
