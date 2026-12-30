@@ -1,2 +1,12 @@
 /dist/
 /target/
+
+# Local attachments, desktop files and environment settings
+.codex-attachments/
+Thumbs.db
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pdb
+*.user

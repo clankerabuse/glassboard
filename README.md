@@ -2,6 +2,8 @@
 
 Draw directly over Windows apps, then switch back to clicking through your notes. For a blank canvas, choose a light or dark board.
 
+![Glassboard preview](preview.gif)
+
 Choose how you want to use Glassboard:
 
 - **[Portable EXE](https://github.com/clankerabuse/glassboard/releases/download/windows-v0.1.0/Glassboard.exe)** — download and run it directly. Nothing is installed.
